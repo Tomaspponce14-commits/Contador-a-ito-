@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro primer añito 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-family: Arial, sans-serif;
+    color:white;
+    overflow:hidden;
+    background:url("foto.jpg") center/cover no-repeat;
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    padding:20px;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-size:1.3rem;
+    margin-bottom:30px;
+    opacity:0.9;
+}
+
+#countdown{
+    font-size:2rem;
+    background:rgba(255,255,255,0.15);
+    padding:20px 30px;
+    border-radius:20px;
+    backdrop-filter:blur(5px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <h1>💖 Nuestro primer añito 💖</h1>
+    <div class="subtitle">Lo cumplimos el sábado 28 de febrero</div>
+    <div id="countdown"></div>
+</div>
+
+<script>
+const countdown = document.getElementById("countdown");
+
+function actualizarCuenta(){
+    const ahora = new Date();
+    let año = ahora.getFullYear();
+
+    // 28 de febrero (mes 1 porque enero = 0)
+    let fechaObjetivo = new Date(año, 1, 28, 0, 0, 0);
+
+    if(ahora > fechaObjetivo){
+        fechaObjetivo = new Date(año + 1, 1, 28, 0, 0, 0);
+    }
+
+    const diferencia = fechaObjetivo - ahora;
+
+    const dias = Math.floor(diferencia/(1000*60*60*24));
+    const horas = Math.floor(diferencia/(1000*60*60)%24);
+    const minutos = Math.floor(diferencia/(1000*60)%60);
+    const segundos = Math.floor(diferencia/1000%60);
+
+    countdown.innerHTML = 
+        `${dias} días ❤️ ${horas} horas 💕 ${minutos} min 💘 ${segundos} seg`;
+}
+
+setInterval(actualizarCuenta,1000);
+actualizarCuenta();
+</script>
+
+</body>
+</html>
